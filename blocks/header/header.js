@@ -61,8 +61,10 @@ const EXTERNAL_TOKEN = /\s*:external:\s*/;
 
 /** Nav document: /content/nav.plain.html (local preview), else /nav.plain.html (DA/EDS). */
 async function fetchNav() {
-  let resp = await fetch('/content/nav.plain.html');
-  if (!resp.ok) resp = await fetch('/nav.plain.html');
+  // the /content copy only exists on the local preview: elsewhere skip it (no 404 in the console)
+  const local = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+  let resp = local ? await fetch('/content/nav.plain.html') : null;
+  if (!resp?.ok) resp = await fetch('/nav.plain.html');
   if (!resp.ok) return [];
   const html = await resp.text();
   const tpl = document.createElement('template');
@@ -188,6 +190,8 @@ function buildPromo(li, labels) {
     if (!a) return;
     const cta = cloneLink(a, labels);
     cta.classList.add('header-more');
+    // "Learn more" alone is ambiguous: screen readers also hear the promo title
+    if (title) cta.append(createTag('span', { class: 'visually-hidden' }, `: ${title.textContent.trim()}`));
     card.append(createTag('p', { class: 'header-promo-cta' }, cta));
   });
   return card;

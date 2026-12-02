@@ -9,8 +9,10 @@ const EXTERNAL_TOKEN = /\s*:external:\s*/;
 
 /** Footer document: /content/footer.plain.html (local preview), else /footer.plain.html (DA/EDS). */
 async function fetchFooter() {
-  let resp = await fetch('/content/footer.plain.html');
-  if (!resp.ok) resp = await fetch('/footer.plain.html');
+  // the /content copy only exists on the local preview: elsewhere skip it (no 404 in the console)
+  const local = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+  let resp = local ? await fetch('/content/footer.plain.html') : null;
+  if (!resp?.ok) resp = await fetch('/footer.plain.html');
   if (!resp.ok) return [];
   const tpl = document.createElement('template');
   tpl.innerHTML = await resp.text();
