@@ -1,8 +1,8 @@
 Demo Project - Cloud Adoption
 
 ## Environments
-- Preview: https://main--dzepeda601--synopsys.aem.page/
-- Live: https://main--dzepeda601--synopsys.aem.live/
+- Preview: https://main--synopsys--dzepeda601.aem.page/
+- Live: https://main--synopsys--dzepeda601.aem.live/
 - CDN (production): https://demo.bbird.live/
 - Authoring (DA): https://da.live/#/scdemos/demo
 
