@@ -143,7 +143,7 @@ const isSvg = (src) => /\.svg(\?|$)/i.test(new URL(src, window.location.href).pa
  * Enhance a decorated default card: plain links with one stretched primary link,
  * eyebrow line before the heading, and icon badge (rendered as a CSS mask).
  */
-function enhanceCard(li) {
+function enhanceCard(li, block) {
   const body = li.querySelector('.cards-card-body');
   if (!body) return;
 
@@ -153,6 +153,18 @@ function enhanceCard(li) {
   if (primary) {
     primary.classList.add('cards-card-primary');
     li.classList.add('cards-card-linked');
+    // Default and overlay cards: the stretched title link already covers the card, so a
+    // "Learn more" link to the same page becomes a visual cue (one tab stop and one link name
+    // per card). A link to another page stays a link.
+    const plain = block && [...block.classList].every((c) => ['cards', 'block', 'overlay'].includes(c));
+    if (plain) {
+      body.querySelectorAll('a[href]').forEach((a) => {
+        if (a === primary || a.href !== primary.href) return;
+        const cue = createTag('span', { class: 'cards-card-cta' });
+        cue.textContent = a.textContent;
+        a.replaceWith(cue);
+      });
+    }
   }
 
   const icon = body.querySelector('.icon');
@@ -216,7 +228,7 @@ function decorateDefault(block) {
       linkEl.classList.remove('button');
     }
 
-    enhanceCard(li);
+    enhanceCard(li, block);
     if (!li.querySelector('.cards-card-image')) li.classList.add('cards-card-text-only');
 
     const article = createTag('article');

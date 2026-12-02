@@ -1283,12 +1283,13 @@
 }
 
 /* ==========================================================================
-   Logos variant: borderless logo wall, greyscale until hover
+   Logos variant: borderless full-colour partner logo wall
+   (source: 148x100 logos on a 228px pitch, 5 across 1140px)
    ========================================================================== */
 
 .cards.logos > ul {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap-s) var(--grid-gap);
+  gap: var(--gap-s) 0;
   align-items: center;
 }
 
@@ -1303,40 +1304,60 @@
   transform: none;
 }
 
+.cards.logos .cards-card-link {
+  align-items: center;
+  width: 100%;
+}
+
 .cards.logos .cards-card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100px;
   border-radius: 0;
   background: none;
 }
 
+.cards.logos .cards-card-image p {
+  margin: 0;
+}
+
+.cards.logos .cards-card-image :is(p, a, picture) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
 .cards.logos .cards-card-image img,
 .cards.logos > ul > li:hover .cards-card-image img {
-  width: auto;
-  max-width: 100%;
-  height: 3rem;
+  width: 100%;
+  max-width: 148px;
+  height: 100px;
   aspect-ratio: auto;
   object-fit: contain;
   transform: none;
 }
 
 .cards.logos .cards-card-image img {
-  filter: grayscale(1);
-  opacity: 0.7;
-  mix-blend-mode: multiply;
-  transition:
-    filter var(--duration-2) var(--ease-out),
-    opacity var(--duration-2) var(--ease-out);
+  transition: opacity var(--duration-2) var(--ease-out);
 }
 
 .cards.logos > ul > li:hover .cards-card-image img {
-  filter: none;
-  opacity: 1;
+  opacity: 0.8;
 }
 
 /* dark surfaces (same selectors as the dark token mapping): light monochrome logos */
 :is([data-theme='dark'], main > .section.ink, main > .section.band, .surface-ink) .cards.logos .cards-card-image img,
 :is([data-theme='dark'], main > .section.ink, main > .section.band, .surface-ink) .cards.logos > ul > li:hover .cards-card-image img {
   filter: grayscale(1) invert(1);
+  opacity: 0.7;
   mix-blend-mode: screen;
+  transition:
+    filter var(--duration-2) var(--ease-out),
+    opacity var(--duration-2) var(--ease-out);
 }
 
 :is([data-theme='dark'], main > .section.ink, main > .section.band, .surface-ink) .cards.logos > ul > li:hover .cards-card-image img {
@@ -1347,15 +1368,257 @@
   .cards.logos > ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  .cards.logos .cards-card-image img,
-  .cards.logos > ul > li:hover .cards-card-image img {
-    height: 4rem;
-  }
 }
 
 @media (width >= 900px) {
   .cards.logos > ul {
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Default cards (no variant class): Synopsys asset card.
+   White card, flat 16:9 image, eyebrow, linked title, "Learn more" + chevron.
+   ========================================================================== */
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) {
+  --cards-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M2 1l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) > ul {
+  gap: 10px;
+  padding: 5px;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) > ul > li {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-2);
+  color: var(--color-text);
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) > ul > li:hover,
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) > ul > li.cards-card-linked:hover {
+  box-shadow: var(--shadow-2);
+  transform: none;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-image {
+  border-radius: 0;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-image img,
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) > ul > li:hover .cards-card-image img {
+  aspect-ratio: 16 / 9;
+  transform: none;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body {
+  padding: 20px 32px 32px;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body > * {
+  margin: 0;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body .cards-card-eyebrow {
+  margin: 0 0 20px;
+  color: var(--color-accent-fill);
+  font-size: 12px;
+  font-weight: var(--weight-regular);
+  letter-spacing: normal;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body :is(h2, h3, h4) {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: var(--weight-regular);
+  line-height: 23px;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body :is(h2, h3, h4) a:any-link {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body p {
+  margin: 20px 0 0;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: var(--weight-light);
+  line-height: 18px;
+}
+
+/* "Learn more": pinned to the card bottom; title-to-link space as on the source */
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body p:has(a, .cards-card-cta) {
+  margin-top: auto;
+  padding-top: 73px;
+  line-height: 16px;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body p a:any-link,
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body .cards-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-link);
+  font-weight: var(--weight-regular);
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body p a:any-link::after,
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body .cards-card-cta::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 12px;
+  background: currentcolor;
+  mask: var(--cards-chevron) center / contain no-repeat;
+}
+
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) .cards-card-body p a:any-link:hover,
+.cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) > ul > li:hover .cards-card-body .cards-card-cta {
+  color: var(--color-link-hover);
+}
+
+@media (width >= 900px) {
+  .cards:not(.tiles, .promo, .logos, .panel, .list, .stats, .stories, .cover, .tiers, .bento, .text, .links, .compact, .features, .switchable) > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   overlay: image tiles (Synopsys solution cards). Author as Cards (overlay).
+   Full-bleed 434px image, dark bottom gradient, white centered title;
+   description and Learn More slide in on hover (always shown on touch/mobile).
+   ========================================================================== */
+
+main > .section > .cards-wrapper > .cards.overlay > ul {
+  gap: 32px;
+  padding: 0;
+}
+
+main > .section > .cards-wrapper > .cards.overlay > ul > li {
+  isolation: isolate;
+  height: 434px;
+  border-radius: var(--radius-m);
+  background: var(--ink-1000);
+  box-shadow: var(--shadow-3);
+  color: var(--white);
+  text-align: center;
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-link {
+  justify-content: flex-end;
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: none;
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-image::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 275px;
+  background-image: linear-gradient(rgb(0 0 0 / 0%), rgb(0 0 0 / 50%) 28%, rgb(0 0 0) 100%);
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-image img,
+main > .section > .cards-wrapper > .cards.overlay > ul > li:hover .cards-card-image img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-body {
+  flex-grow: 0;
+  align-items: center;
+  padding: 0 12.5% 15px;
+  transition: padding-top 1s;
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-body :is(h2, h3, h4) {
+  color: var(--white);
+  font-size: 24px;
+  font-weight: var(--weight-light);
+  line-height: 33.6px;
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-body p {
+  margin: 16px 0 4px;
+  color: var(--white);
+  line-height: 25.6px;
+  transition: opacity 0.3s;
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-body p:has(a, .cards-card-cta) {
+  margin: 0;
+  padding: 0;
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-body p a:any-link,
+main > .section > .cards-wrapper > .cards.overlay .cards-card-body p a:any-link:hover,
+main > .section > .cards-wrapper > .cards.overlay .cards-card-body .cards-card-cta {
+  margin: 4px;
+  padding: 8px 25px;
+  color: var(--white);
+  font-weight: var(--weight-light);
+  line-height: 25.6px;
+}
+
+main > .section > .cards-wrapper > .cards.overlay .cards-card-body p a:any-link::after,
+main > .section > .cards-wrapper > .cards.overlay .cards-card-body .cards-card-cta::after {
+  width: 6.25px;
+  height: 10px;
+}
+
+@media (width >= 600px) {
+  main > .section > .cards-wrapper > .cards.overlay > ul {
+    gap: 30px;
+  }
+}
+
+@media (width >= 900px) {
+  main > .section > .cards-wrapper > .cards.overlay > ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* hover devices: title rests low, the rest slides up into view on hover or focus */
+@media (width >= 900px) and (hover: hover) {
+  main > .section > .cards-wrapper > .cards.overlay .cards-card-link {
+    justify-content: flex-start;
+  }
+
+  main > .section > .cards-wrapper > .cards.overlay .cards-card-body {
+    padding-top: 279px;
+  }
+
+  main > .section > .cards-wrapper > .cards.overlay .cards-card-body p {
+    opacity: 0;
+  }
+
+  main > .section > .cards-wrapper > .cards.overlay > ul > li:is(:hover, :focus-within) .cards-card-body {
+    padding-top: 239px;
+  }
+
+  main > .section > .cards-wrapper > .cards.overlay > ul > li:is(:hover, :focus-within) .cards-card-body p {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > .section > .cards-wrapper > .cards.overlay .cards-card-body,
+  main > .section > .cards-wrapper > .cards.overlay .cards-card-body p {
+    transition: none;
   }
 }

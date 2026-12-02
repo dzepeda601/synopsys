@@ -340,7 +340,7 @@ html[data-theme='dark'] .hero.home .hero-title em {
 .hero.home .hero-art {
   position: relative;
   border-radius: var(--radius-xl);
-  box-shadow: 0 40px 80px -40px rgb(91 63 217 / 55%);
+  box-shadow: var(--shadow-3);
 }
 
 .hero.home .hero-art img {
@@ -450,14 +450,14 @@ main > .section > .hero-wrapper:has(> .hero.banner) {
   --color-text-muted: #b4b6c6;
   --color-border: rgb(255 255 255 / 25%);
   --color-border-strong: rgb(255 255 255 / 55%);
-  --color-accent-fill: var(--flame-400);
-  --color-accent-fill-hover: #ff9466;
-  --color-accent-glow: rgb(255 122 69 / 35%);
-  --color-on-accent: var(--ink-1000);
+  --color-accent-fill: var(--white);
+  --color-accent-fill-hover: #e3e3e3;
+  --color-accent-glow: rgb(0 0 0 / 0%);
+  --color-on-accent: var(--ink-900);
   --color-accent-text: var(--flame-400);
-  --color-accent-hover: #ff9466;
-  --color-link: var(--flame-400);
-  --color-link-hover: #ff9466;
+  --color-accent-hover: #d2bbeb;
+  --color-link: var(--white);
+  --color-link-hover: var(--white);
   --color-focus: var(--volt-400);
   --focus-ring: 0 0 0 var(--focus-offset) var(--color-bg), 0 0 0 calc(var(--focus-offset) + var(--focus-width)) var(--color-focus);
 

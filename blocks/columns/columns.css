@@ -28,10 +28,6 @@
   margin-bottom: 0;
 }
 
-.columns > div > div p:not(.eyebrow, .button-container) {
-  color: var(--color-text-muted);
-}
-
 .columns .button-group {
   margin-top: var(--gap-l);
 }
@@ -53,11 +49,154 @@
   }
 }
 
+/* default (non-media) columns: Synopsys text columns */
+.columns:not(.media) > div > div {
+  color: var(--color-text);
+}
+
+.columns:not(.media) p {
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: var(--weight-light);
+  line-height: 25.6px;
+  text-wrap: wrap;
+}
+
+main .columns:not(.media) a.button:any-link {
+  gap: 8px;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: var(--weight-regular);
+  line-height: 25.6px;
+}
+
+main .columns:not(.media) a.button:any-link::after {
+  color: inherit;
+}
+
+/* key benefits: 50px icon inline left of the linked title, description below */
+.columns:not(.media) > div:has(h4 a) {
+  gap: 30px;
+}
+
+.columns:not(.media) > div > div:has(h4 a) h3 {
+  margin: 0 0 30px;
+  color: var(--color-text);
+  font-size: 24px;
+  font-weight: var(--weight-light);
+  line-height: 1.1;
+}
+
+.columns:not(.media) > div > div:has(h4 a) h4 {
+  margin: 0 0 16px;
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: var(--weight-light);
+  line-height: 28px;
+}
+
+.columns:not(.media) > div > div:has(h4 a) h4 a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.columns:not(.media) > div > div:has(h4 a) h4 a:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.columns:not(.media) > div > div:has(h4 a) p {
+  margin: 0 0 48px;
+}
+
+.columns:not(.media) > div > div:has(h4 a) p picture img {
+  width: 50px;
+  height: 50px;
+  border-radius: 0;
+}
+
+.columns:not(.media) > div > div:has(h4 a):has(picture) {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: center;
+  align-content: start;
+}
+
+.columns:not(.media) > div > div:has(h4 a):has(picture) > * {
+  grid-column: 1 / -1;
+}
+
+.columns:not(.media) > div > div:has(h4 a):has(picture) p:has(picture),
+.columns:not(.media) > div > div:has(h4 a):has(picture) .prosemirror-editor:has(picture) {
+  grid-column: 1;
+  width: 50px;
+  margin: 0 0 16px;
+}
+
+.columns:not(.media) > div > div:has(h4 a):has(picture) h4,
+.columns:not(.media) > div > div:has(h4 a):has(picture) .prosemirror-editor:has(h4) {
+  grid-column: 2;
+}
+
+/* text-only columns (Support / Careers): heading, copy, arrow link, divider */
+.columns.columns-2-cols:not(.media, :has(picture)) > div {
+  gap: 0;
+}
+
+.columns.columns-2-cols:not(.media, :has(picture)) h3 {
+  margin: 15px 0 31px;
+  color: #3c3c3c;
+  font-size: 26px;
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+}
+
+.columns.columns-2-cols:not(.media, :has(picture)) p {
+  margin: 0;
+}
+
+.columns.columns-2-cols:not(.media, :has(picture)) .button-group {
+  margin-top: 24px;
+}
+
+@media (width >= 900px) {
+  .columns:not(.media) > div > div:has(h4 a) h3 {
+    font-size: 32px;
+  }
+
+  .columns.columns-2-cols:not(.media, :has(picture)) > div {
+    gap: 61px;
+  }
+
+  .columns.columns-2-cols:not(.media, :has(picture)) > div > div + div {
+    position: relative;
+  }
+
+  .columns.columns-2-cols:not(.media, :has(picture)) > div > div + div::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: -30.5px;
+    width: 1px;
+    background: #c4c4c4;
+  }
+
+  .columns.columns-2-cols:not(.media, :has(picture)) h3 {
+    margin-bottom: 39px;
+    font-size: 34px;
+  }
+}
+
 /* media: art-directed image + text split */
 .columns.media .columns-img-col {
   overflow: hidden;
   border-radius: var(--radius-xl);
   background: var(--color-surface-sunken);
+}
+
+.columns.media > div > div p:not(.eyebrow, .button-container) {
+  color: var(--color-text-muted);
 }
 
 .columns.media .columns-img-col img {
