@@ -137,9 +137,18 @@
   --duration-3: 420ms;
 
   /* chrome */
-  --announce-h: 2.5rem;
-  --header-h: 4.5rem;
+  --announce-h: 0px;
+  --header-h: 4.375rem;
   --chrome-h: calc(var(--announce-h) + var(--header-h));
+}
+
+/* header chrome: utility bar + main bar from 1200px (Synopsys header) */
+@media (width >= 1200px) {
+  :root,
+  :host {
+    --announce-h: 3.4375rem;
+    --header-h: 5rem;
+  }
 }
 
 /* ---- 3. Semantic mappings: light (default) ---- */
@@ -359,6 +368,11 @@ body.is-locked {
 
 header {
   height: var(--chrome-h);
+}
+
+/* a full-bleed hero/carousel first section sits under the transparent main bar */
+body:has(main > div:first-child > :is(.carousel, .hero, .carousel-wrapper, .hero-wrapper)) header {
+  height: var(--announce-h);
 }
 
 header .header,
